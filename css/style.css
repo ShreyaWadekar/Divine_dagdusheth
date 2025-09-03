@@ -1,0 +1,42 @@
+.navbar{
+    color: antiquewhite;
+    background-color: darkgoldenrod;
+}
+.navbar-nav{
+    word-spacing: 10px;
+    color: black;
+}
+.content{
+    list-style: None;
+}
+.sliders{
+    padding-top: 30px;
+    background-color: khaki;
+    color: black;
+}
+footer .social-icons a {
+  color: white;
+  margin-right: 15px;
+  font-size: 1.3rem;
+  transition: color 0.3s;
+}
+
+footer .social-icons a:hover {
+  color: #d5bc40;
+}
+.video-text {
+  text-align: center;
+  color: #d63384;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+video {
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-radius: 10px;
+}
+
+video:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(214, 51, 132, 0.6);
+}
