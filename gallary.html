@@ -1,28 +1,130 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-    <link href="css/style.css" rel="stylesheet" type="text/css">
-  </head>
-  <body>
-    <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm fixed-top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Dagdusheth Mandir</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <!-- AOS Animation Library -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+  <!-- Lightbox CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+  <link href="css/style.css" rel="stylesheet">
+  <style>
+    body {
+      background: #fffaf7;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    
+
+    /* Section Title */
+    .section-title {
+      text-align: center;
+      color: #e91e63;
+      font-weight: bold;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      width: 80px;
+      height: 4px;
+      background: #e91e63;
+      display: block;
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 15px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Overlay Icon */
+    .gallery-item::after {
+      content: "\f002";
+      font-family: 'Bootstrap-icons';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      font-size: 2rem;
+      color: white;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.8);
+      transition: 0.3s ease;
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Video Section */
+    .video-thumbnail {
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .video-thumbnail iframe {
+      width: 100%;
+      height: 250px;
+      border: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #e91e63;
+      color: #fff;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm">
   <div class="container">
-    <img src="Images/logo1.png" class="me-2 img-fluid" style="max-height: 80px;" alt="Logo">
+    <img src="images/logo1.png" alt="Logo" style="height:60px;">
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navMenu">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-        <li class="nav-item"><a class="nav-link " href="about.html">About-Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
         <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
         <li class="nav-item"><a class="nav-link" href="festivals.html">Festivals</a></li>
-        <li class="nav-item"><a class="nav-link  active fw-bold text-pink" href="gallary.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link active fw-bold text-pink" href="gallary.html">Gallery</a></li>
         <li class="nav-item"><a class="nav-link" href="eseva.html">E-Seva</a></li>
         <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
         <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
@@ -30,53 +132,132 @@
     </div>
   </div>
 </nav>
-     <!-- Navbar Header end-->
-      <!--Footer-->
 
-<footer class="text-black text-center py-3" style="background-color: khaki">
-   <section>
-   <div class="container">
-    <div class="row">
-    <div class="col-md-4">
-    <!--<div class="card" style="width: 18rem;">-->
-  <div class="card-body text-black" style="background-color: khaki">
-    <h1 class="card-title">Content</h1>
-    <ul class="content">
-      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="about.html">About-Us</a></li>
-        <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
-        <li class="nav-item"><a class="nav-link" href="festivals.html">Festivals</a></li>
-        <li class="nav-item"><a class="nav-link" href="gallary.html">Gallery</a></li>
-        <li class="nav-item"><a class="nav-link" href="eseva.html">E-Seva</a></li>
-        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
-        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+<!-- Hero Section -->
+<section class="text-center p-5 mt-5" style="background:#fff0f5;">
+  <h1 class="fw-bold text-dark" data-aos="fade-down">Our Gallery</h1>
+  <p class="lead text-secondary" data-aos="fade-up">
+    Experience the beauty of the Dagdusheth Mandir through divine images and videos.
+  </p>
+</section>
 
-    </ul>
-  </div>
+<!-- Temple & Idol Gallery -->
+<section class="container py-5">
+  <h2 class="section-title" data-aos="fade-up">Temple & Idols</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item" data-aos="zoom-in">
+      <a href="images/gallery1.jpg" data-lightbox="temple-gallery" data-title="Temple Front View">
+        <img src="images/gallery1.jpg" alt="Temple">
+      </a>
     </div>
-  <div class="col-md-4">
-    <h2>Contact Information</h2>
-    <p>📍123 Celebration Avenue,Mumbai,India</p>
-    <p>📞+91 9876543210</p>
-    <p>✉️ info@everafterplanners.com</p>
+    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+      <a href="images/gallery2.jpg" data-lightbox="temple-gallery" data-title="Lord Ganesha Idol">
+        <img src="images/gallery2.jpg" alt="Idol">
+      </a>
+    </div>
+    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+      <a href="images/gallery3.jpg" data-lightbox="temple-gallery" data-title="Temple Interior">
+        <img src="images/gallery3.jpg" alt="Temple Interior">
+      </a>
+    </div>
+    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
+      <a href="images/gallery4.jpg" data-lightbox="temple-gallery" data-title="Main Gate">
+        <img src="images/gallery4.jpg" alt="Main Gate">
+      </a>
+    </div>
+    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400">
+      <a href="images/gallery5.jpg" data-lightbox="temple-gallery" data-title="Evening Lighting">
+        <img src="images/gallery5.jpg" alt="Lighting">
+      </a>
+    </div>
+    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="500">
+      <a href="images/gallery6.jpg" data-lightbox="temple-gallery" data-title="Close-up of Idol">
+        <img src="images/gallery6.jpg" alt="Idol Close-up">
+      </a>
+    </div>
   </div>
-          <div class="col-md-3">
-            <h2>Social media</h2>
-            <a href="https://r.search.yahoo.com/_ylt=Awr1RXIeIqhoLgIAgJS7HAx.;_ylu=Y29sbwNzZzMEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1757058847/RO=10/RU=https%3a%2f%2fwww.instagram.com%2f/RK=2/RS=5AFKXg2D.zD5vOjYsuXkZAiAVH0-">
-            <i class="bi bi-instagram"></i></a>Instagram account<br>
-            <a href="https://r.search.yahoo.com/_ylt=AwrKFbOyIahoGwIAmBO7HAx.;_ylu=Y29sbwNzZzMEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1757058738/RO=10/RU=http%3a%2f%2fwww.facebook.com%2flogin.php/RK=2/RS=7Mjy7TJ7st3Ye8ODpJ4TLv8AeAE-">
-            <i class="bi bi-facebook"></i>
-            </a>Facebook account<br>
-            <a
-              href="https://r.search.yahoo.com/_ylt=Awr1TWlVtaZo9gEArw.7HAx.;_ylu=Y29sbwNzZzMEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1756965461/RO=10/RU=https%3a%2f%2ftwitter.com%2f%3flang%3den-in/RK=2/RS=noz_KhdddNoxeV1Y7k841HheFeY-">
-              <i class="bi bi-twitter"></i></a> Twitter account
-          </div>
-</div>
-</div>
-  <hr>
-    <p class="mb-0">© 2025 EverAfter Planners | Designed with ❤️ for your special moments</p>
-   </section>
+</section>
+
+<!-- Festival Celebrations -->
+<section class="container py-5">
+  <h2 class="section-title" data-aos="fade-up">Festival Celebrations</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item" data-aos="fade-up">
+      <a href="images/festival1.jpg" data-lightbox="festival-gallery" data-title="Ganeshotsav Celebration">
+        <img src="images/festival1.jpg" alt="Ganeshotsav">
+      </a>
+    </div>
+    <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+      <a href="images/festival2.jpg" data-lightbox="festival-gallery" data-title="Diwali Lighting">
+        <img src="images/festival2.jpg" alt="Diwali">
+      </a>
+    </div>
+    <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+      <a href="images/festival3.jpg" data-lightbox="festival-gallery" data-title="Navratri Festivities">
+        <img src="images/festival3.jpg" alt="Navratri">
+      </a>
+    </div>
+    <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+      <a href="images/festival4.jpg" data-lightbox="festival-gallery" data-title="Temple Decoration">
+        <img src="images/festival4.jpg" alt="Decoration">
+      </a>
+    </div>
+    <div class="gallery-item" data-aos="fade-up" data-aos-delay="400">
+      <a href="images/festival5.jpg" data-lightbox="festival-gallery" data-title="Cultural Program">
+        <img src="images/festival5.jpg" alt="Cultural Program">
+      </a>
+    </div>
+    <div class="gallery-item" data-aos="fade-up" data-aos-delay="500">
+      <a href="images/festival6.jpg" data-lightbox="festival-gallery" data-title="Special Pooja">
+        <img src="images/festival6.jpg" alt="Special Pooja">
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Video Section -->
+<section class="container py-5">
+  <h2 class="section-title" data-aos="fade-up">Videos</h2>
+  <div class="gallery-grid">
+    <div class="video-thumbnail" data-aos="zoom-in">
+      <iframe src="https://www.youtube.com/embed/TiItp6vYrHk" allowfullscreen></iframe>
+    </div>
+    <div class="video-thumbnail" data-aos="zoom-in" data-aos-delay="150">
+      <iframe src="https://www.youtube.com/embed/l5XyR5RtbrM" allowfullscreen></iframe>
+    </div>
+    <div class="video-thumbnail" data-aos="zoom-in" data-aos-delay="300">
+      <iframe src="https://www.youtube.com/embed/Op1VVZHZFPI" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="container text-center py-5" data-aos="fade-up">
+  <h2 class="fw-bold text-dark">Be Part of Our Celebrations</h2>
+  <p class="lead text-secondary">Join us during festivals and witness the divine celebrations.</p>
+  <a href="festivals.html" class="btn btn-lg btn-danger">View Upcoming Festivals</a>
+</section>
+
+<!-- Footer -->
+<footer class="text-center">
+  <p>© 2025 <strong>Divine Dagdusheth</strong> | Designed with <i class="bi bi-heart-fill" style="color:#ffdd57;"></i></p>
 </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
-  </body>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+
+<script>
+  // Initialize AOS Animation
+  AOS.init();
+
+  // Navbar scroll effect
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+</script>
+
+</body>
 </html>

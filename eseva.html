@@ -1,82 +1,373 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-    <link href="css/style.css" rel="stylesheet" type="text/css">
-  </head>
-  <body>
-    <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm fixed-top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Seva | Dagdusheth Mandir</title>
+  
+  <!-- Bootstrap CSS & Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS Animation Library -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <style>
+    /* Global Styling */
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+     /* Navbar */
+    .navbar.scrolled {
+      background-color: rgba(255, 255, 255, 0.95) !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: 0.4s;
+    }
+    .navbar-brand {
+      font-weight: bold;
+      color: #e91e63 !important;
+    }
+
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(to right, #fff0f5, #ffe0f0);
+      padding: 120px 20px 80px;
+      text-align: center;
+    }
+    .hero-section h1 {
+      color: #e91e63;
+      font-weight: bold;
+      font-size: 3rem;
+    }
+    .hero-section p {
+      font-size: 1.2rem;
+      color: #555;
+    }
+    .hero-btn {
+      background: #e91e63;
+      color: white;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+    .hero-btn:hover {
+      background: #d81b60;
+      transform: translateY(-2px);
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 2rem;
+      color: #e91e63;
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    /* Service Cards */
+    .service-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    .service-card i {
+      font-size: 2.5rem;
+      color: #e91e63;
+      margin-bottom: 15px;
+    }
+    .service-card h5 {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* How It Works */
+    .step {
+      text-align: center;
+      padding: 20px;
+    }
+    .step i {
+      font-size: 2.5rem;
+      color: #e91e63;
+      margin-bottom: 10px;
+    }
+    .step h6 {
+      font-weight: bold;
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+      background: linear-gradient(to right, #fff5f7, #ffeef2);
+      padding: 60px 20px;
+      border-radius: 15px;
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #fff;
+      padding: 50px 20px 20px;
+    }
+    footer a {
+      color: #e91e63;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+   
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      background: url('images/wallpaper-3.jpg') center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #ffdd57;
+      animation: fadeInDown 1.5s ease-in-out;
+    }
+    .hero-content p {
+      font-size: 1.3rem;
+      margin-top: 15px;
+      animation: fadeInUp 1.5s ease-in-out;
+    }
+    .hero-content .btn-scroll {
+      margin-top: 25px;
+      padding: 10px 25px;
+      background-color: #e91e63;
+      color: #fff;
+      border-radius: 50px;
+      border: none;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+    .hero-content .btn-scroll:hover {
+      background-color: #c2185b;
+    }
+
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm">
   <div class="container">
-    <img src="Images/logo1.png" class="me-2 img-fluid" style="max-height: 80px;" alt="Logo">
+    <img src="images/logo1.png" alt="Logo" style="height:60px;">
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navMenu">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-        <li class="nav-item"><a class="nav-link " href="about.html">About-Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
         <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
         <li class="nav-item"><a class="nav-link" href="festivals.html">Festivals</a></li>
-        <li class="nav-item"><a class="nav-link" href="gallary.html">Gallery</a></li>
-        <li class="nav-item"><a class="nav-link  active fw-bold text-pink" href="eseva.html">E-Seva</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link active fw-bold text-pink" href="eseva.html">E-Seva</a></li>
         <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
         <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
       </ul>
     </div>
   </div>
 </nav>
-     <!-- Navbar Header end-->
-      <!--Footer-->
 
-<footer class="text-black text-center py-3" style="background-color: khaki">
-   <section>
-   <div class="container">
-    <div class="row">
-    <div class="col-md-4">
-    <!--<div class="card" style="width: 18rem;">-->
-  <div class="card-body text-black" style="background-color: khaki">
-    <h1 class="card-title">Content</h1>
-    <ul class="content">
-      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="about.html">About-Us</a></li>
-        <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
-        <li class="nav-item"><a class="nav-link" href="festivals.html">Festivals</a></li>
-        <li class="nav-item"><a class="nav-link" href="gallary.html">Gallery</a></li>
-        <li class="nav-item"><a class="nav-link" href="eseva.html">E-Seva</a></li>
-        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
-        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-
-    </ul>
+<!-- Hero Section -->
+<section class="hero-section" >
+  <div class="hero-overlay"></div>
+  <div class="hero-content" data-aos="zoom-in" data-aos-duration="1200">
+    <h1>Online E-Seva</h1>
+    <p>Make offerings, donate, and participate in temple services from anywhere in the world.</p>
+    <button class="btn-scroll" onclick="document.getElementById('contact-section').scrollIntoView({behavior: 'smooth'});">
+      Explore E-Seva <i class="bi bi-arrow-down-circle ms-2"></i>
+    </button>
   </div>
+</section>
+
+
+<!-- E-Seva Services -->
+<section class="container py-5" id="services">
+  <h2 class="section-title" data-aos="fade-up">Types of Sevas & Donations</h2>
+  <div class="row g-4">
+    <div class="col-md-4" data-aos="zoom-in">
+      <div class="service-card">
+        <i class="bi bi-flower1"></i>
+        <h5>Daily Pooja</h5>
+        <p>Participate in daily poojas and receive divine blessings remotely.</p>
+      </div>
     </div>
-  <div class="col-md-4">
-    <h2>Contact Information</h2>
-    <p>📍123 Celebration Avenue,Mumbai,India</p>
-    <p>📞+91 9876543210</p>
-    <p>✉️ info@everafterplanners.com</p>
+    <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+      <div class="service-card">
+        <i class="bi bi-heart-fill"></i>
+        <h5>Charity Donation</h5>
+        <p>Contribute to our welfare activities including education and healthcare.</p>
+      </div>
+    </div>
+    <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+      <div class="service-card">
+        <i class="bi bi-people-fill"></i>
+        <h5>Special Seva</h5>
+        <p>Book special poojas for festivals, weddings, or auspicious occasions.</p>
+      </div>
+    </div>
   </div>
-          <div class="col-md-3">
-            <h2>Social media</h2>
-            <a href="https://r.search.yahoo.com/_ylt=Awr1RXIeIqhoLgIAgJS7HAx.;_ylu=Y29sbwNzZzMEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1757058847/RO=10/RU=https%3a%2f%2fwww.instagram.com%2f/RK=2/RS=5AFKXg2D.zD5vOjYsuXkZAiAVH0-">
-            <i class="bi bi-instagram"></i></a>Instagram account<br>
-            <a href="https://r.search.yahoo.com/_ylt=AwrKFbOyIahoGwIAmBO7HAx.;_ylu=Y29sbwNzZzMEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1757058738/RO=10/RU=http%3a%2f%2fwww.facebook.com%2flogin.php/RK=2/RS=7Mjy7TJ7st3Ye8ODpJ4TLv8AeAE-">
-            <i class="bi bi-facebook"></i>
-            </a>Facebook account<br>
-            <a
-              href="https://r.search.yahoo.com/_ylt=Awr1TWlVtaZo9gEArw.7HAx.;_ylu=Y29sbwNzZzMEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1756965461/RO=10/RU=https%3a%2f%2ftwitter.com%2f%3flang%3den-in/RK=2/RS=noz_KhdddNoxeV1Y7k841HheFeY-">
-              <i class="bi bi-twitter"></i></a> Twitter account
-          </div>
-</div>
-</div>
-  <hr>
-    <p class="mb-0">© 2025 EverAfter Planners | Designed with ❤️ for your special moments</p>
-   </section>
+</section>
+
+<!-- How It Works -->
+<section class="container py-5">
+  <h2 class="section-title" data-aos="fade-up">How It Works</h2>
+  <div class="row text-center">
+    <div class="col-md-3 step" data-aos="fade-up">
+      <i class="bi bi-pencil-square"></i>
+      <h6>Step 1</h6>
+      <p>Register or login to your account.</p>
+    </div>
+    <div class="col-md-3 step" data-aos="fade-up" data-aos-delay="200">
+      <i class="bi bi-basket"></i>
+      <h6>Step 2</h6>
+      <p>Choose the seva or donation you want to make.</p>
+    </div>
+    <div class="col-md-3 step" data-aos="fade-up" data-aos-delay="400">
+      <i class="bi bi-credit-card"></i>
+      <h6>Step 3</h6>
+      <p>Make a secure online payment.</p>
+    </div>
+    <div class="col-md-3 step" data-aos="fade-up" data-aos-delay="600">
+      <i class="bi bi-gift-fill"></i>
+      <h6>Step 4</h6>
+      <p>Receive blessings and e-receipts instantly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="benefits-section container mt-5" data-aos="fade-up">
+  <h2 class="section-title">Why Choose Our E-Seva</h2>
+  <div class="row">
+    <div class="col-md-6">
+      <ul>
+        <li>Participate in spiritual activities remotely.</li>
+        <li>Secure and easy online payments.</li>
+        <li>Support temple charitable initiatives.</li>
+        <li>Receive digital pooja receipts instantly.</li>
+        <li>24/7 access to temple services.</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <img src="images/eseva-banner.jpg" class="img-fluid rounded shadow" alt="E-Seva">
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-white pt-5 mt-5">
+  <div class="container">
+    <div class="row">
+
+      <!-- Logo & About -->
+      <div class="col-md-4 text-start mb-4">
+        <div class="d-flex align-items-center mb-3">
+          <img src="images/logo1.png" alt="Divine Dagdusheth Logo" width="80" height="60" class="me-3 rounded-circle border border-light">
+          <h3 class="mb-0" style="color:khaki; font-weight: bold;">Divine Dagdusheth</h3>
+        </div>
+        <p style="font-size: 0.95rem; line-height: 1.6; text-align: justify;">
+          The Shreemant Dagdusheth Halwai Ganpati Mandir, located in Pune, Maharashtra,
+          is one of the most revered temples dedicated to Lord Ganesha. Built over a century ago,
+          the temple is a symbol of faith, devotion, and tradition.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3 mb-4 ms-5">
+        <h4 class="mb-3" style="color:khaki;">Quick Links</h4>
+        <ul class="footer-links list-unstyled">
+          <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="schedule.html" class="text-white text-decoration-none">Schedule</a></li>
+          <li><a href="festivals.html" class="text-white text-decoration-none">Festivals</a></li>
+          <li><a href="gallery.html" class="text-white text-decoration-none">Gallery</a></li>
+          <li><a href="eseva.html" class="text-white text-decoration-none">E-Seva</a></li>
+          <li><a href="register.html" class="text-white text-decoration-none">Register</a></li>
+          <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4 text-start mb-4">
+        <h4 class="mb-3" style="color:khaki;">Contact Us</h4>
+        <p><i class="bi bi-geo-alt-fill me-2" style="color:red;"></i> Ganpati Bhavan, 250, Chhatrapati Shivaji Maharaj Rd, Pune, Maharashtra 411002</p>
+        <p><i class="bi bi-telephone-fill me-2" style="color:green;"></i> 02024479222</p>
+        <p><i class="bi bi-envelope-fill me-2" style="color:#d63384;"></i> info@divinedagdusheth.com</p>
+
+        <!-- Social Media -->
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="fs-4" style="color:#E1306C;"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="fs-4" style="color:#1877F2;"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="fs-4" style="color:#1DA1F2;"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr style="border-color:#444;">
+    <div class="text-center">
+      <p class="mb-0">&copy; 2025 <span style="color:khaki;">Divine Dagdusheth</span> | Designed with <i class="bi bi-heart-fill" style="color:khaki;"></i></p>
+    </div>
+  </div>
 </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
-  </body>
+
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ once: true });
+
+  // Navbar Scroll Effect
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 50){
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+</script>
+</body>
 </html>

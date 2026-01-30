@@ -1,82 +1,183 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-    <link href="css/style.css" rel="stylesheet" type="text/css">
-  </head>
-  <body>
-    <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm fixed-top">
-  <div class="container">
-    <img src="Images/logo1.png" class="me-2 img-fluid" style="max-height: 80px; max-width: 100px;" alt="Logo">
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-        <li class="nav-item"><a class="nav-link " href="about.html">About-Us</a></li>
-        <li class="nav-item"><a class="nav-link  active fw-bold text-pink" href="schedule.html">Schedule</a></li>
-        <li class="nav-item"><a class="nav-link" href="festivals.html">Festivals</a></li>
-        <li class="nav-item"><a class="nav-link" href="gallary.html">Gallery</a></li>
-        <li class="nav-item"><a class="nav-link" href="eseva.html">E-Seva</a></li>
-        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
-        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
-     <!-- Navbar Header end-->
-      <!--Footer-->
 
-<footer class="text-black text-center py-3" style="background-color:khaki">
-   <section>
-   <div class="container">
-    <div class="row">
-    <div class="col-md-4">
-    <!--<div class="card" style="width: 18rem;">-->
-  <div class="card-body text-black" style="background-color:khaki">
-    <h1 class="card-title">Content</h1>
-    <ul class="content">
-      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="about.html">About-Us</a></li>
-        <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
-        <li class="nav-item"><a class="nav-link" href="festivals.html">Festivals</a></li>
-        <li class="nav-item"><a class="nav-link" href="gallary.html">Gallery</a></li>
-        <li class="nav-item"><a class="nav-link" href="eseva.html">E-Seva</a></li>
-        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
-        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule | Dagdusheth Mandir</title>
 
-    </ul>
-  </div>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link href="css/style.css" rel="stylesheet">
+  <style>
+  
+    /* Schedule Section */
+    .schedule-section {
+      background: #f8f9fa;
+      padding: 60px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 40px;
+      color: #d63384;
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    /* Schedule Cards */
+    .schedule-card {
+      background: white;
+      border: none;
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s ease;
+      animation: fadeInUp 1s ease-in-out;
+    }
+
+    .schedule-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      background: #fff8f9;
+    }
+
+    .schedule-card h5 {
+      color: #d63384;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .schedule-card p {
+      margin: 0;
+      color: #555;
+      font-size: 1rem;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm">
+    <div class="container">
+      <img src="images/logo1.png" alt="Logo" style="height:60px;">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active fw-bold text-pink" href="schedule.html">Schedule</a></li>
+          <li class="nav-item"><a class="nav-link" href="festivals.html">Festivals</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallary.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="eseva.html">E-Seva</a></li>
+          <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
     </div>
-  <div class="col-md-4">
-    <h2>Contact Information</h2>
-    <p>📍123 Celebration Avenue,Mumbai,India</p>
-    <p>📞+91 9876543210</p>
-    <p>✉️ info@everafterplanners.com</p>
-  </div>
-          <div class="col-md-3">
-            <h2>Social media</h2>
-            <a href="https://r.search.yahoo.com/_ylt=Awr1RXIeIqhoLgIAgJS7HAx.;_ylu=Y29sbwNzZzMEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1757058847/RO=10/RU=https%3a%2f%2fwww.instagram.com%2f/RK=2/RS=5AFKXg2D.zD5vOjYsuXkZAiAVH0-">
-            <i class="bi bi-instagram"></i></a>Instagram account<br>
-            <a href="https://r.search.yahoo.com/_ylt=AwrKFbOyIahoGwIAmBO7HAx.;_ylu=Y29sbwNzZzMEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1757058738/RO=10/RU=http%3a%2f%2fwww.facebook.com%2flogin.php/RK=2/RS=7Mjy7TJ7st3Ye8ODpJ4TLv8AeAE-">
-            <i class="bi bi-facebook"></i>
-            </a>Facebook account<br>
-            <a
-              href="https://r.search.yahoo.com/_ylt=Awr1TWlVtaZo9gEArw.7HAx.;_ylu=Y29sbwNzZzMEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1756965461/RO=10/RU=https%3a%2f%2ftwitter.com%2f%3flang%3den-in/RK=2/RS=noz_KhdddNoxeV1Y7k841HheFeY-">
-              <i class="bi bi-twitter"></i></a> Twitter account
+  </nav>
+  <!-- Navbar End -->
+
+  <!-- Hero Section -->
+<section class="text-center p-5 mt-5" style="background:#fff0f5;">
+  <h1 class="fw-bold text-dark" data-aos="fade-down">Daily Temple Schedule</h1>
+  <p class="lead text-secondary" data-aos="fade-up">Join us in prayers and rituals throughout the day.</p>
+</section>
+
+  <!-- Schedule Section -->
+  <section class="schedule-section">
+    <div class="container">
+      <h2 class="section-title">Temple Activities</h2>
+      <div class="row g-4">
+        <!-- Morning Aarti -->
+        <div class="col-md-4">
+          <div class="schedule-card shadow">
+            <h5>Morning Aarti</h5>
+            <p>6:00 AM - 7:00 AM</p>
           </div>
-</div>
-</div>
-  <hr>
-    <p class="mb-0">© 2025 EverAfter Planners | Designed with ❤️ for your special moments</p>
-   </section>
-</footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
-  </body>
+        </div>
+
+        <!-- Darshan -->
+        <div class="col-md-4">
+          <div class="schedule-card shadow">
+            <h5>Darshan Time</h5>
+            <p>7:00 AM - 12:00 PM</p>
+          </div>
+        </div>
+
+        <!-- Afternoon Aarti -->
+        <div class="col-md-4">
+          <div class="schedule-card shadow">
+            <h5>Afternoon Aarti</h5>
+            <p>12:30 PM - 1:30 PM</p>
+          </div>
+        </div>
+
+        <!-- Evening Darshan -->
+        <div class="col-md-4">
+          <div class="schedule-card shadow">
+            <h5>Evening Darshan</h5>
+            <p>4:00 PM - 6:00 PM</p>
+          </div>
+        </div>
+
+        <!-- Evening Aarti -->
+        <div class="col-md-4">
+          <div class="schedule-card shadow">
+            <h5>Evening Aarti</h5>
+            <p>6:30 PM - 8:00 PM</p>
+          </div>
+        </div>
+
+        <!-- Special Pooja -->
+        <div class="col-md-4">
+          <div class="schedule-card shadow">
+            <h5>Special Pooja</h5>
+            <p>8:15 PM - 9:00 PM</p>
+          </div>
+        </div>
+
+        <!-- Temple Closing -->
+        <div class="col-md-4">
+          <div class="schedule-card shadow">
+            <h5>Temple Closing</h5>
+            <p>9:30 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center">
+    <div class="container">
+      <p class="mb-0">
+        © 2025 <strong>Divine Dagdusheth</strong> |
+        Designed with <i class="bi bi-heart-fill" style="color:#ffdd57;"></i>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Navbar Scroll Script -->
+  <script>
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
 </html>
